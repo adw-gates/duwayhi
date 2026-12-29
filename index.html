@@ -115,7 +115,7 @@ const show=k=>{tab=k;for(const[a,b]of[['v','pv'],['s','ps'],['q','pq']])$(b).hid
 const top_=()=>$('tabs').scrollIntoView({behavior:'smooth',block:'start'});
 const watch=a=>{if(!a)return null;const g=D.gates.find(g=>g.id===a[0]);if(!g||!g.film.blob||g.film.rep)return null;const p=g.parts.find(p=>p.seg.some(([x,y])=>a[1]>=x-.5&&a[1]<y))||film(g);return el('button',{type:'button',className:'b',textContent:t('see')+' '+mm(a[1]),onclick:()=>{show('v');go(g,p,true,a[1]);top_()}})};
 function pick(){
- if($('pick').children.length!==D.gates.length)$('pick').replaceChildren(...D.gates.map(g=>{const b=el('button',{type:'button',onclick:()=>{sit=null;qz=null;go(g);sits();quiz();top_()}});b.className='g-'+g.id;b.append(el('span'));return b}));
+ if($('pick').children.length!==D.gates.length)$('pick').replaceChildren(...D.gates.map((g,i)=>{const b=el('button',{type:'button',onclick:()=>{sit=null;qz=null;go(D.gates[i]);sits();quiz();top_()}});b.className='g-'+g.id;b.append(el('span'));return b}));
  D.gates.forEach((g,i)=>{const b=$('pick').children[i];b.setAttribute('aria-pressed',g===G);b.lastChild.replaceChildren(tt(g.name),el('small',{textContent:t('full')+' '+mm(g.film.dur||0)}))});
  const nw=D.gates.flatMap(g=>g.extra.filter(p=>isNew(p)&&p.blob).map(p=>[g,p]));$('news').hidden=!nw.length;
  $('nl').replaceChildren(...nw.map(([g,p])=>el('button',{type:'button',textContent:tt(g.name)+': '+tt(p.title),onclick:()=>{show('v');go(g,p);top_()}})))}
